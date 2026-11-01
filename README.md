@@ -132,7 +132,7 @@ Código em `infra/` referencia um Resource Group já existente (`data source`, n
 - Registros DNS (apex A record + www CNAME) e domínios customizados (apex + www), com validação e TLS
 
 State remoto em Azure Storage (backend `azurerm`), com todos os valores já fixos em
-`infra/backend.tf` (`resource_group_name = "rg-site"`, `storage_account_name = "stostateorafael2"`,
+`infra/backend.tf` (`resource_group_name = "rg-site"`, `storage_account_name = "stostateorafael3"`,
 `container_name = "statetf"`, `key = "infra.terraform.tfstate"`, `use_azuread_auth = true`) — não é
 preciso passar `-backend-config` na mão, basta:
 
@@ -217,7 +217,7 @@ No modules.
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_apex_base_txt_records"></a> [apex\_base\_txt\_records](#input\_apex\_base\_txt\_records) | Lista base de TXT no apex que devem ser preservados (ex.: SPF). | `list(string)` | <pre>[<br/>  "v=spf1 include:spf.protection.outlook.com -all"<br/>]</pre> | no |
-| <a name="input_apex_validation_token"></a> [apex\_validation\_token](#input\_apex\_validation\_token) | Token dns-txt-token ja emitido para o apex. A API do SWA zera validation\_token depois que o dominio fica Ready, entao o valor corrente precisa ser preservado aqui. | `string` | `"_4mdweg4s15bm5qayflvroflljnvvf5e"` | no |
+| <a name="input_apex_validation_token"></a> [apex\_validation\_token](#input\_apex\_validation\_token) | Token dns-txt-token ja emitido para o apex. A API do SWA zera validation\_token depois que o dominio fica Ready, entao o valor corrente precisa ser preservado aqui. | `string` | `""` | no |
 | <a name="input_dns_resource_group_name"></a> [dns\_resource\_group\_name](#input\_dns\_resource\_group\_name) | Resource group que hospeda a zona DNS do site | `string` | `"rg-orafaelferreira.com"` | no |
 | <a name="input_dns_zone_name"></a> [dns\_zone\_name](#input\_dns\_zone\_name) | Nome da zona DNS publica do site | `string` | `"orafaelferreira.com"` | no |
 | <a name="input_repository_branch"></a> [repository\_branch](#input\_repository\_branch) | Branch do repositório para linkage opcional do SWA | `string` | `""` | no |
@@ -350,7 +350,7 @@ flowchart TB
         direction TB
         swa["⚡ Azure Static Web App<br/><code>swa-site-orafael</code><br/>Free tier · eastus2"]
         rg["📁 Resource Group<br/><code>rg-site</code>"]
-        blob["💾 Azure Blob Storage<br/><code>stostateorafael2/statetf<br/>infra.terraform.tfstate</code><br/>Azure AD Auth"]
+        blob["💾 Azure Blob Storage<br/><code>stostateorafael3/statetf<br/>infra.terraform.tfstate</code><br/>Azure AD Auth"]
         dns["🌍 Custom Domain<br/><code>www.orafaelferreira.com</code><br/>TLS auto · DNS TXT validation"]
         swa --> dns
         rg --> swa
@@ -515,7 +515,7 @@ flowchart TB
         direction TB
         
         subgraph backend["💾 Backend · azurerm"]
-            state["🗄️ Azure Blob Storage<br/><code>stostateorafael2/statetf<br/>key: infra.terraform.tfstate<br/>use_azuread_auth: true</code>"]
+            state["🗄️ Azure Blob Storage<br/><code>stostateorafael3/statetf<br/>key: infra.terraform.tfstate<br/>use_azuread_auth: true</code>"]
         end
 
         subgraph vars["📋 Variables"]

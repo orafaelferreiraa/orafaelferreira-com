@@ -38,5 +38,5 @@ variable "dns_zone_name" {
 variable "apex_validation_token" {
   description = "Token dns-txt-token ja emitido para o apex. A API do SWA zera validation_token depois que o dominio fica Ready, entao o valor corrente precisa ser preservado aqui."
   type        = string
-  default     = "_4mdweg4s15bm5qayflvroflljnvvf5e"
+  default     = ""
 }
