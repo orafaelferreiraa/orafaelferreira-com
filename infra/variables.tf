@@ -1,20 +1,20 @@
 variable "repository_url" {
   description = "GitHub repository URL para linkage opcional do SWA"
   type        = string
-  default     = ""
+  default     = "_21dsol4s0eplpzlzwzrn3nc8vwyltz3"
 }
 
 variable "repository_branch" {
   description = "Branch do repositório para linkage opcional do SWA"
   type        = string
-  default     = ""
+  default     = "_21dsol4s0eplpzlzwzrn3nc8vwyltz3"
 }
 
 variable "repository_token" {
   description = "GitHub PAT para linkage opcional do SWA"
   type        = string
   sensitive   = true
-  default     = ""
+  default     = "_21dsol4s0eplpzlzwzrn3nc8vwyltz3"
 }
 
 variable "apex_base_txt_records" {
@@ -38,5 +38,5 @@ variable "dns_zone_name" {
 variable "apex_validation_token" {
   description = "Token dns-txt-token ja emitido para o apex. A API do SWA zera validation_token depois que o dominio fica Ready, entao o valor corrente precisa ser preservado aqui."
   type        = string
-  default     = ""
+  default     = "_21dsol4s0eplpzlzwzrn3nc8vwyltz3"
 }
